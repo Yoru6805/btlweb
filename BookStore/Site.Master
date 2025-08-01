@@ -1,0 +1,112 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="YourProject.Site" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Nhà Sách Online</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-links">
+                    <a href="Cart.aspx">Giỏ hàng</a> |
+                    <a href="Account.aspx">Tài khoản</a> |
+                    <a href="Login.aspx">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="container header-flex">
+                <div class="logo">
+                    <a href="TrangChu.aspx">
+                        <img src="/Images/Logo_web.png" alt="Logo" style="height:500px;" />
+                    </a>
+                </div>
+
+                <!-- ✅ SEARCH BOX - Tìm kiếm theo tên sách -->
+                <div class="search-box">
+                    <input type="text" name="q" placeholder="Tìm kiếm sách..." />
+                    <button type="submit" formaction="TrangChu.aspx" formmethod="get">
+                        <img src="Images/icons8-search-50.png" alt="Search" />
+                    </button>
+                </div>
+
+                <div class="cart-icon">
+                    <a href="Cart.aspx">🛒</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menu -->
+        <nav class="main-menu">
+            <div class="container">
+                <ul class="menu">
+                    <li class="dropdown">
+                        <a href="#">📚 DANH MỤC SẢN PHẨM</a>
+                        <ul class="submenu">
+                            <asp:Repeater ID="rptCategories" runat="server">
+                                <ItemTemplate>
+                                    <li>
+                                        <a href='TrangChu.aspx?cat=<%# Server.UrlEncode(Eval("Category").ToString()) %>'>
+                                            <%# Eval("Category") %>
+                                        </a>
+                                    </li>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </ul>
+                    </li>
+                    <li><a href="#">Sách bán chạy</a></li>
+                    <li><a href="KhuyenMai.aspx">Khuyến Mãi</a></li>
+                    <li class="dropdown">
+                        <a href="#">Blog Sách</a>
+                        <ul class="submenu">
+                            <li><a href="#">Tin tức</a></li>
+                            <li><a href="#">Review Sách</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="Contact.aspx">Liên hệ</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <main class="container main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-flex">
+                <div class="footer-col">
+                    <h4>MDHDBookStore</h4>
+                    <p><img src="Images/icons8-phone-15.png" /> Hotline: 0123456789</p>
+                    <p><img src="Images/icons8-location-15.png" /> www.nhasachonline.vn</p>
+                    <p><img src="Images/icons8-mail-15.png" /> nhasach@gmail.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Thông tin</h4>
+                    <a href="About.aspx">Giới thiệu</a><br />
+                    <a href="#">Khuyến mãi</a><br />
+                    <a href="Cart.aspx">Cửa hàng</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Chính sách</h4>
+                    <a href="#">Bảo mật thông tin</a><br />
+                    <a href="#">Hướng dẫn mua hàng</a><br />
+                    <a href="#">Hướng dẫn thanh toán</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Fanpage</h4>
+                    <p>( Facebook hoặc ảnh Fanpage)</p>
+                </div>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>
